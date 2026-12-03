@@ -50,7 +50,7 @@ export default async function LabourCostPage() {
           <Scale className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           <span>
             <span className="font-medium text-foreground">Award costs.</span> These are base hourly rates, so Saturday and Sunday
-            penalty rates, overtime and allowances are not in the figures. The real build takes award costs from Connecteam&apos;s
+            penalty rates, overtime and allowances are not in the figures. A production version would take award costs from Connecteam&apos;s
             timesheet pay items, and super can be added with <code className="font-mono text-[12.5px]">onCostPercent</code>.
           </span>
         </p>
@@ -59,8 +59,8 @@ export default async function LabourCostPage() {
           <span>
             <span className="font-medium text-foreground">Live speed.</span> ROLLER allows about one call per second, and revenue
             entries come one day per query, 100 per page. On the demo data four weeks take {fourWeeks.booking} ROLLER calls (
-            {bookingWait(fourWeeks.booking)}) and one week {oneWeek.booking} ({bookingWait(oneWeek.booking)}). Caching closed days in
-            Workers KV or D1 is a planned milestone, so repeat questions skip those calls.
+            {bookingWait(fourWeeks.booking)}) and one week {oneWeek.booking} ({bookingWait(oneWeek.booking)}). A production version would cache closed days in
+            Workers KV or D1, so repeat questions skip those calls.
           </span>
         </p>
       </div>

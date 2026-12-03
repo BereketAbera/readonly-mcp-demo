@@ -2,7 +2,7 @@ import { DEFAULT_PUBLIC_DEMO_TOKEN, loadConfig } from "@/core/config";
 
 export const SITE_NAME = "Lakeside read-only MCP";
 
-/** The two upstream APIs by vendor name, as the client knows them. */
+/** The two upstream APIs by vendor name. */
 export const API_NAME = { workforce: "Connecteam", booking: "ROLLER" } as const;
 
 /** Dates the demo data covers, for form hints. */

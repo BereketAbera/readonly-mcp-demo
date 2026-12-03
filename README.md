@@ -1,12 +1,14 @@
 # Read-only MCP server: Connecteam + ROLLER → ClickUp
 
-A small remote MCP server (Streamable HTTP) that lets ClickUp's AI (Brain and Super Agents) read Connecteam workforce
+Reference build: a small remote MCP server (Streamable HTTP) that lets ClickUp's AI (Brain and Super Agents) read Connecteam workforce
 data and ROLLER booking data for **Lakeside Play Centre**, a fictional single-venue play centre, and work out labour cost
 as a percentage of revenue. It cannot create, change or delete anything.
 
 - Live demo: https://readonly-mcp-demo.vercel.app (pages: `/`, `/tools`, `/labour-cost`, `/how-it-works`, `/connect`)
 - MCP endpoint: `https://readonly-mcp-demo.vercel.app/mcp`
 - Public demo token: `lakeside-demo-readonly` (accepted only while the upstream APIs are mocked)
+
+Not affiliated with Connecteam, ROLLER or ClickUp. The Connecteam and ROLLER APIs are mocked from public documentation.
 
 **Everything upstream is mocked.** Connecteam (AU region) and ROLLER (REST and Reporting APIs) are in-memory mocks
 that follow the request and response shapes in their public developer docs. The data is four weeks of fictional,
@@ -21,8 +23,8 @@ Nothing in this repository has been run against the real APIs.
 The server has no write tools: its only upstream client can send GET to a fixed list of Connecteam and ROLLER paths, a
 guard underneath blocks every other method and host, and the ROLLER key itself can be scoped to just those GET
 endpoints. Results are cut down to named fields, with contact, bank, card, tax file and Medicare details and medical
-flags removed before anything leaves the server. The API keys live only as Cloudflare secrets your team sets, and
-ClickUp connects with its own bearer token that you can rotate or revoke at any time.
+flags removed before anything leaves the server. The API keys live only as Cloudflare secrets set by the team that
+deploys the server, and ClickUp connects with its own bearer token that can be rotated or revoked at any time.
 
 **What it does share:** staff names, rostered and clocked times, hours, labour totals and pay as department averages,
 because that is what the questions need. `get_pay_rates` never returns one person's rate, but on a day one person worked
@@ -31,10 +33,10 @@ connection in ClickUp decides who sees this data (see the decisions below).
 
 ## What the demo shows
 
-- **Built for ClickUp's AI.** ClickUp adds external MCP servers as Custom MCP connections in the App Center, with a URL
+- **Follows ClickUp's Custom MCP setup.** ClickUp adds external MCP servers as Custom MCP connections in the App Center, with a URL
   and an API key or custom header. `/connect` follows ClickUp's help article step by step, including the choice between
   a personal ("Just for me") and a Workspace ("For all members") connection. It has not been tested in a ClickUp
-  Workspace yet; that is the first acceptance check.
+  Workspace yet; connecting from a real Workspace is the first thing to check.
 - **One codebase, two runtimes.** `src/mcp/handler.ts` takes a web-standard `Request` and returns a `Response`.
   `src/worker.ts` serves it on Cloudflare Workers; `src/app/mcp/route.ts` serves the same handler from Next.js here.
 - **Official MCP SDK.** `@modelcontextprotocol/sdk` 1.32 with its web-standard Streamable HTTP transport, stateless,
@@ -153,21 +155,24 @@ Vercel or in `.env.local`. See `.env.example`.
 | `ROLLER_CLIENT_ID`, `ROLLER_CLIENT_SECRET` | mock values | Live mode: venue API key scoped to the four GET endpoints above |
 | `ROLLER_API_BASE`, `ROLLER_TOKEN_URL` | `https://api.roller.app`, `{base}/token` | Use `https://api.play.roller.app` for the Playground |
 
-## Working in your accounts
+## How a production deployment would be set up
 
-1. **Your private repo, your Cloudflare account.** The code lives in your GitHub repository and deploys from it,
-   through Workers Builds or a deploy token you control.
-2. **Your team enters the keys.** The four API keys go in with `wrangler secret put` or the Cloudflare dashboard.
-   Worker secrets cannot be read back once set, so I never see them.
+A production version would run in the Cloudflare account and private GitHub repository of the business that owns the
+data, and that business would keep the API credentials.
+
+1. **The owner's private repo and Cloudflare account.** The code lives in the data owner's GitHub repository and
+   deploys from it, through Workers Builds or a deploy token the owner controls.
+2. **The owner's team enters the keys.** The four API keys go in with `wrangler secret put` or the Cloudflare
+   dashboard. Worker secrets cannot be read back once set, so a developer working on the server never sees them.
 3. **Built against the mocks first.** Development runs in mock mode, which uses the same request shapes. The live check
    is `scripts/smoke.mjs`, which prints counts only.
-4. **Nothing of yours is published.** This public demo uses only public API docs and fictional data. Your code and data
-   stay private, and the code is yours.
+4. **Nothing real is published.** This public build uses only public API docs and fictional data. A production
+   deployment's code and data would stay private.
 
 ## Deploying to Cloudflare Workers
 
-`wrangler.toml` defaults to live mode with no public token; the `demo` environment holds the mock settings. Your team
-runs the secret steps in your Cloudflare account:
+`wrangler.toml` defaults to live mode with no public token; the `demo` environment holds the mock settings. The
+deploying team runs the secret steps in its own Cloudflare account:
 
 ```bash
 npx wrangler login
@@ -200,11 +205,11 @@ request and per tool call, with no data in them.
 - **Credentials and scopes:** a Connecteam OAuth app with read scopes only, and a ROLLER venue key scoped to exactly
   `GET /bookings`, `/data/products`, `/data/bookingpayments` and `/reporting/revenue-entries`.
 - **Confirm the assumed shapes** listed on `/how-it-works` (reporting responses as plain arrays, Connecteam scope names
-  and token lifetime, how departments are set up: jobs, custom fields or smart groups) on day one.
+  and token lifetime, how departments are set up: jobs, custom fields or smart groups) against a real account first.
 - **ROLLER speed.** ROLLER allows one call per second per credential set, and revenue entries come one day per query,
   100 per page. On the demo data a four-week labour report takes 112 ROLLER calls (about two minutes uncached) and one
-  week 28 calls (about 30 seconds). Past days never change, so caching closed days in Workers KV or D1 is a planned
-  milestone; ROLLER also asks integrators to share one token across servers, which points to keeping the token in KV
+  week 28 calls (about 30 seconds). Past days never change, so a production version would cache closed days in Workers KV
+  or D1; ROLLER also asks integrators to share one token across servers, which points to keeping the token in KV
   or a Durable Object.
 - **Booking search returns at most 100 bookings per query.** Busy days would need narrower queries (by session time or
   product) or the Reporting API export.
@@ -213,7 +218,7 @@ request and per tool call, with no data in them.
   (`/time-clock/v1/time-clocks/{id}/timesheet`) as the labour source, and request pay-rate history for date-accurate
   rates.
 
-## Decisions for the venue
+## Decisions a production deployment has to make
 
 - **Can ClickUp's AI see individual pay?** Labour totals and hours can imply a person's rate on a day they worked a
   department alone. The control is the ClickUp connection: personal ("Just for me") by default, Workspace-wide only if
@@ -255,4 +260,4 @@ tests/                      Vitest: unit, integration, workers
 e2e/                        Playwright
 ```
 
-Sample by Bereket A. · fictional data
+Reference build by Bereket A. · fictional data

@@ -419,7 +419,7 @@ def draw_og(labour_percent: float) -> None:
     c.text(104, 488, figure, 92, ACCENT_FG, 700, spacing=-2)
     c.text(106, 534, "labour cost % of net revenue, 4 weeks", 24, ACCENT_FG)
     c.text(W - 72, 528, "Remote MCP server · nine read-only tools", 24, MUTED, anchor="end")
-    c.text(W - 72, 562, "Sample by Bereket A. · fictional data", 24, MUTED, anchor="end")
+    c.text(W - 72, 562, "Reference build by Bereket A. · fictional data", 24, MUTED, anchor="end")
     write(OUT / "og.svg", c.svg(W, H))
     # No trailing newline: Next.js puts the whole file into og:image:alt.
     write(

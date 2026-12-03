@@ -31,8 +31,8 @@ const GUARANTEES = [
     body: "get_pay_rates never returns one person's rate. Staff names, hours and labour totals are returned, and on a day one person worked alone they can imply a rate, so choose who in ClickUp can use the connection.",
   },
   {
-    title: "Secrets stay in your Cloudflare account",
-    body: "Bearer tokens and API keys are Worker secrets your team sets. Logs carry tool names, timings and a token hash, never data.",
+    title: "Secrets stay in the deploying team's Cloudflare account",
+    body: "On Cloudflare, bearer tokens and API keys are Worker secrets set by the team that deploys the server. Logs carry tool names, timings and a token hash, never data.",
   },
 ];
 

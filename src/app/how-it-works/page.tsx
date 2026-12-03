@@ -114,7 +114,7 @@ export default function HowItWorksPage() {
       <section aria-labelledby="answer" className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="rounded-2xl border border-primary/30 bg-accent/50 p-5 sm:p-6">
           <h2 id="answer" className="font-semibold text-accent-foreground">
-            How it cannot modify or leak your data, in three sentences
+            How it cannot modify or leak data, in three sentences
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-pretty">{SHORT_ANSWER.join(" ")}</p>
         </div>
@@ -222,7 +222,7 @@ export default function HowItWorksPage() {
         </h2>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           Built from Connecteam&apos;s API reference and ROLLER&apos;s published OpenAPI files. The items under &ldquo;to
-          confirm&rdquo; get checked against your account on day one.
+          confirm&rdquo; are assumptions until they are checked against a real account.
         </p>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {DOCS.map((d) => (
@@ -234,7 +234,7 @@ export default function HowItWorksPage() {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs font-medium uppercase tracking-wide text-warning">To confirm with your API keys on day 1</p>
+              <p className="mt-4 text-xs font-medium uppercase tracking-wide text-warning">To confirm against a real account</p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
                 {d.assumed.map((s) => (
                   <li key={s}>{s}</li>

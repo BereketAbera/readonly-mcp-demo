@@ -1,7 +1,7 @@
 # Cloudflare Workers configuration for the read-only MCP server.
 #
-# Default (your Cloudflare account): live mode, no public token. Your team sets
-# the secrets with `wrangler secret put` (see README) before `wrangler deploy`.
+# Default (a production Cloudflare account): live mode, no public token. The deploying team
+# sets the secrets with `wrangler secret put` (see README) before `wrangler deploy`.
 # Fictional demo data, no login or secrets needed: npx wrangler dev --env demo
 name = "lakeside-readonly-mcp"
 main = "src/worker.ts"

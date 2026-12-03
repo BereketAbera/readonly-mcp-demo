@@ -1,6 +1,6 @@
 # Design notes
 
-The reader this demo has to convince is a venue owner, not a developer. What they most need to see, at a glance, is
+The reader these pages are written for is the owner of a business like the fictional venue, not a developer. What they most need to see, at a glance, is
 that the server can only read and cannot leak personal data. Three visual changes were made with that in mind. The
 colours, the Geist type and the cards were already this demo's own and stay as they were.
 
@@ -15,9 +15,8 @@ colours, the Geist type and the cards were already this demo's own and stay as t
   fourth, and no longer sits right above the list that makes the same points in words. The wide layout shows from
   1152 px, the width at which it is drawn 1:1, so its small numbers are never scaled down. Below that the tall one
   shows, and from 768 px the heading, intro and link line sit beside it, so it doesn't float in an empty column.
-- **Why:** the brief asks for a server that is "strictly read-only" and "secure", and asks how it can't modify or
-  leak data. The site already answered in words. Now the owner gets the same answer as one picture, including what
-  does leave the server. The old cards (a robot, a lock, a wrench) were the most template-looking block on the page,
+- **Why:** the first question about a read-only server is how it can't modify or leak data. The site already
+  answered in words. Now a reader gets the same answer as one picture, including what does leave the server. The old cards (a robot, a lock, a wrench) were the most template-looking block on the page,
   and they showed the order of a request rather than what is stopped.
 - **Notes:** the SVGs are inlined, not loaded as images, so their text is set in the page's Geist, stays sharp at any
   zoom and adds about 6.5 KB each. Screen readers skip the drawing and read the figure caption, which describes the
@@ -44,7 +43,7 @@ colours, the Geist type and the cards were already this demo's own and stay as t
 ## 3. Fewer stock icons
 
 - **What:** removed the icons in pale-green squares beside each item in "What keeps it read-only, and what it
-  shares" (overview) and "Working in your accounts" (connect), plus the single icons beside "Ask it in ClickUp" and
+  shares" (overview) and "How a production deployment would be set up" (connect), plus the single icons beside "Ask it in ClickUp" and
   the two answer boxes on How it works.
 - **Why:** an icon in a tinted square beside every item is a stock feature-list pattern, and each one only repeated
   its bold line (a crossed-out eye beside "details removed"). With the mark and the diagram in place, these were

@@ -13,9 +13,11 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
-  title: { default: "Read-only MCP server for ClickUp", template: "%s · Read-only MCP server for ClickUp" },
+  title: {
+    default: "Read-only MCP server: staff rosters and booking revenue for an AI assistant",
+    template: "%s · Read-only MCP server",
+  },
   description: DESCRIPTION,
-  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     title: "Connecteam + ROLLER → ClickUp, read-only",

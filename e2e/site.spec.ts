@@ -16,7 +16,7 @@ for (const p of PAGES) {
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.heading);
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(5);
-    await expect(page.getByText("Sample by Bereket A. · fictional data")).toBeVisible();
+    await expect(page.getByText("Reference build by Bereket A. · fictional data")).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
@@ -151,7 +151,7 @@ test("connect page shows the endpoint, header and ClickUp steps", async ({ page 
   await expect(page.getByRole("heading", { name: "Adding it to ClickUp" })).toBeVisible();
   await expect(page.getByText("Just for me").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy header value" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Working in your accounts" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How a production deployment would be set up" })).toBeVisible();
 });
 
 test("unknown pages get the demo's own 404", async ({ page }) => {

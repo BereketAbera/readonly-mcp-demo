@@ -24,15 +24,15 @@ function ValueChip({ value, name }: { value: string; name: string }) {
 
 const ACCOUNT_STEPS: Array<{ title: string; body: ReactNode }> = [
   {
-    title: "Your private repo, your Cloudflare account",
-    body: "The code lives in your GitHub repository and deploys from it, through Workers Builds or a deploy token you control.",
+    title: "The owner's private repo and Cloudflare account",
+    body: "The code lives in the data owner's GitHub repository and deploys from it, through Workers Builds or a deploy token the owner controls.",
   },
   {
-    title: "Your team enters the keys",
+    title: "The owner's team enters the keys",
     body: (
       <>
         The four API keys go in with <code className="font-mono text-[12.5px]">wrangler secret put</code> or the Cloudflare
-        dashboard. Worker secrets cannot be read back once set, so I never see them.
+        dashboard. Worker secrets cannot be read back once set, so a developer working on the server never sees them.
       </>
     ),
   },
@@ -46,8 +46,8 @@ const ACCOUNT_STEPS: Array<{ title: string; body: ReactNode }> = [
     ),
   },
   {
-    title: "Nothing of yours is published",
-    body: "This public demo uses only public API docs and fictional data. Your code and data stay private, and the code is yours.",
+    title: "Nothing real is published",
+    body: "This public build uses only public API docs and fictional data. A production deployment's code and data would stay private.",
   },
 ];
 
@@ -202,18 +202,19 @@ const result = await client.callTool({
           </li>
         </ol>
         <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted-foreground">
-          Not yet tested against a ClickUp Workspace, so labels in the dialog may differ; checking the connection is the first
-          acceptance test. ClickUp has no fixed outbound IP addresses, so the endpoint relies on its token rather than an IP
+          Not yet tested against a ClickUp Workspace, so labels in the dialog may differ; connecting from a real Workspace is
+          the first thing to check. ClickUp has no fixed outbound IP addresses, so the endpoint relies on its token rather than an IP
           allowlist. For real data, give ClickUp its own secret token and rotate it by updating the Worker secret.
         </p>
       </section>
 
       <section aria-labelledby="accounts">
         <h2 id="accounts" className="text-lg font-semibold tracking-tight">
-          Working in your accounts
+          How a production deployment would be set up
         </h2>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          The real build happens in your Cloudflare account and private GitHub repository, and your team keeps the API credentials.
+          A production version would run in the Cloudflare account and private GitHub repository of the business that owns the
+          data, and that business would keep the API credentials.
         </p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ACCOUNT_STEPS.map(({ title, body }) => (
